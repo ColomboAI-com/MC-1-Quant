@@ -1,0 +1,51 @@
+{
+  "mode": "synthetic",
+  "data_sha256": "f94392b5a53fa633022e6cfc9bc910dd874a436b0f2c3ae7d267e3afa5e209b5",
+  "backtest": {
+    "strategy": "momentum",
+    "window": 20,
+    "cost_bps": 12,
+    "observations": 360,
+    "return": -0.03113337,
+    "max_drawdown": 0.23185173,
+    "sharpe": -0.123418,
+    "turnover": 26.0,
+    "cost": 333.3383
+  },
+  "walk_forward": [
+    {
+      "test_start": "2024-04-30T00:00:00+00:00",
+      "window": 20,
+      "return": 0.0,
+      "drawdown": 0.0
+    },
+    {
+      "test_start": "2024-06-29T00:00:00+00:00",
+      "window": 20,
+      "return": -0.10761268,
+      "drawdown": 0.13792393
+    },
+    {
+      "test_start": "2024-08-28T00:00:00+00:00",
+      "window": 10,
+      "return": -0.00855949,
+      "drawdown": 0.04240706
+    },
+    {
+      "test_start": "2024-10-27T00:00:00+00:00",
+      "window": 10,
+      "return": -0.02397211,
+      "drawdown": 0.02397211
+    }
+  ],
+  "crash": {
+    "scenario": "crash",
+    "seed": 42,
+    "trials": 1000,
+    "horizon": 30,
+    "median_return": -0.22034309674298536,
+    "var95": 0.27173513982449193,
+    "expected_shortfall95": 0.28401405715093414,
+    "minimum_return": -0.3083053808585279
+  }
+}

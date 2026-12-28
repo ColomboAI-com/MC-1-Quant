@@ -1,0 +1,15 @@
+services:
+  quant:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MC1_QUANT_CREDENTIALS: "${MC1_QUANT_CREDENTIALS:?Set MC1_QUANT_CREDENTIALS first}"
+    volumes:
+      - quant-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  quant-data:

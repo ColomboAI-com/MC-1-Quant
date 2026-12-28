@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>MC-1 Quant | ColomboAI</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><strong>MC-1 Quant</strong><small>ColomboAI</small></div></div>
+  <nav aria-label="Workspace">
+    <button data-tab="overview" aria-current="page">Intelligence overview</button>
+    <button data-tab="research">Strategy laboratory</button>
+    <button data-tab="simulation">Simulation studio</button>
+    <button data-tab="world">Financial world model</button>
+    <button data-tab="risk">Portfolio &amp; risk</button>
+    <button data-tab="execution">Paper execution</button>
+    <button data-tab="trust">Trust center</button>
+    <button data-tab="settings">Settings</button>
+    <a href="/docs">API documentation ↗</a>
+  </nav>
+  <div class="aside-footer">LOCAL WORKSPACE</div>
+</aside>
+<main>
+<header class="top"><span><i></i> Synthetic market replay</span><label>Instrument <select id="symbol"><option>ATLAS</option><option>MERIDIAN</option><option>NOVA</option></select></label><span id="system-status">Disconnected</span></header>
+<div class="content">
+<form id="auth" class="auth">
+  <label for="token">Workspace bearer token</label>
+  <input id="token" type="password" minlength="24" autocomplete="off" required>
+  <button class="primary">Connect</button>
+</form>
+<p id="message" role="status"></p>
+<section id="overview" aria-labelledby="overview-title">
+  <div class="heading"><div><h1 id="overview-title">Intelligence overview</h1><p>Market structure and exposure during synthetic replay.</p></div>
+  <button id="advance" class="primary" disabled>Advance replay +10</button></div>
+  <div class="metrics" id="metrics"></div>
+  <article class="panel chart-panel">
+    <div class="panel-head"><div><h2>Market replay</h2><p id="chart-caption">Connect to view synthetic closing prices.</p></div>
+    </div>
+    <canvas id="chart" aria-label="Synthetic closing price over replay time" role="img"></canvas>
+  </article>
+  <article class="panel"><h2>Market regimes</h2><div id="regime-table"></div></article>
+</section>
+<section id="research" hidden><h1>Strategy laboratory</h1><div class="panel"><form id="research-form" class="actions"><label>Strategy <select name="strategy"><option>momentum</option><option>mean_reversion</option><option>volatility_target</option><option>regime_adaptive</option><option>cash</option></select></label><label>Lookback <input name="window" type="number" min="2" max="120" value="20" required></label><label>Cost, bps <input name="cost_bps" type="number" min="0" max="500" value="12" required></label><button class="primary">Run backtest</button><button type="button" id="hypothesis">Generate hypothesis</button></form><div id="research-result"></div></div></section>
+<section id="simulation" hidden><h1>Simulation studio</h1><div class="panel"><form id="simulation-form" class="actions"><label>Scenario <select name="scenario"><option>crash</option><option>volatility</option><option>bootstrap</option></select></label><label>Trials <input name="trials" type="number" value="500" min="20" max="5000" required></label><button class="primary">Run simulation</button></form><div id="simulation-result"></div></div></section>
+<section id="world" hidden><h1>Financial world model</h1><div class="panel"><form id="belief-form" class="actions"><label>Belief for selected instrument <input name="claim" maxlength="500" required></label><label>Confidence <input name="confidence" type="number" min="0" max="1" step="0.01" value="0.5" required></label><label>Revision of <select name="supersedes"><option value="">New belief</option></select></label><button class="primary">Record belief</button></form><div id="beliefs"></div></div></section>
+<section id="risk" hidden><h1>Portfolio &amp; risk</h1><div class="panel"><div id="portfolio"></div><h2>Independent risk policy</h2><div id="policy"></div><button id="halt" class="danger">Halt paper trading</button></div></section>
+<section id="execution" hidden><h1>Paper execution</h1><div class="panel"><form id="order-form" class="actions"><label>Side <select name="side"><option>buy</option><option>sell</option></select></label><label>Quantity <input name="quantity" type="number" value="10" min="1" required></label><label>Limit price <input name="limit" type="number" min="0.01" step="0.01" placeholder="Market order"></label><button class="primary">Submit paper order</button></form><div id="orders"></div></div></section>
+<section id="trust" hidden><h1>Trust center</h1><div class="panel"><button id="export">Export receipts</button><div id="receipts"></div></div></section>
+<section id="settings" hidden><h1>Settings</h1><div class="panel"><h2>Workspace connection</h2><p>Credentials and roles are set on the server. The browser holds the token in memory until you disconnect or reload.</p><button id="disconnect">Disconnect</button><h2>Intelligence FinOps</h2><p>The deterministic model runs locally. Compute cost metrics are unavailable.</p></div></section>
+</div>
+</main>
+</div>
+</body>
+</html>

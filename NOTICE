@@ -1,0 +1,6 @@
+ColomboAI MC-1 Quant
+Copyright 2026 ColomboAI
+
+This release uses independently distributed third-party packages under their
+respective licenses. See docs/dependencies.md and the package metadata in
+the installed environment. No proprietary ColomboAI service code is bundled.
