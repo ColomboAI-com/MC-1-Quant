@@ -8,5 +8,5 @@ deterministic baseline make demonstrations reproducible in a private lab.
 A scoped evaluation can compare the same inputs across strategy variants,
 capture net-of-cost results, review rejection reasons and verify exported
 receipts. Customer data ingestion, deployment topology, security qualification,
-data rights and acceptance metrics require a separate scope. This release has
-no live broker connectivity and has not undergone institutional qualification.
+data rights and acceptance metrics require a separate scope. The broker
+adapter targets Alpaca paper only. Institutional qualification remains pending.

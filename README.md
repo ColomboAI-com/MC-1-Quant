@@ -57,6 +57,9 @@ carry no claim about realized performance.
 
 ## Developer and institutional access
 
+See the [product page](https://colomboai-com.github.io/MC-1-Quant/) and the
+[live feed and integration guide](docs/integrations.md) for Coinbase, FRED,
+SEC EDGAR, Alpaca paper, and the credential-gated ColomboAI adapters.
 The Python client ships in `quant.client`. The TypeScript client is in
 [`sdk/client.ts`](sdk/client.ts). See the [API guide](docs/api.md), the
 [architecture and limits](docs/architecture.md), and the

@@ -15,8 +15,8 @@ restarts and unknown outcomes. It must enforce the same independent policy
 before submission and prevent external broker execution from preceding the
 local authorization decision.
 
-The [MC-1 Trust SDK](https://github.com/ColomboAI-com/mc1-trust-sdk) is publicly
-available under Apache-2.0. This preview does not make calls to that service.
-MC-1 Memory Fabric, model orchestration, Inference, Execution Cloud, Agent Guard
-and other ColomboAI services were left outside the public release pending
-validated service interfaces, credentials and publishing clearance.
+The [integration guide](integrations.md) describes the separate Alpaca paper
+adapter and optional calls to MC-1 Trust, Inference and Memory Fabric.
+Execution Cloud, Agent Guard and other ColomboAI services are outside this
+release. The independent local controls run whether service adapters are
+configured or disabled.

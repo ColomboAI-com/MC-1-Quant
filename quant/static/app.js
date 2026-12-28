@@ -112,6 +112,7 @@ async function refresh() {
   byId("system-status").textContent = (status.halted ? "Trading halted" : "Paper account") + " · " + status.clock.slice(0, 10);
   byId("advance").disabled = status.tick >= status.last_tick;
   if (current === "overview") await overview();
+  if (current === "live") await liveData();
   if (current === "risk") {
     render("portfolio", await api("/portfolios"));
     render("policy", await api("/portfolios/paper/risk"));
@@ -146,6 +147,31 @@ async function refresh() {
   }
 }
 
+async function liveData() {
+  const results = await Promise.allSettled([
+    api("/live/crypto/BTC-USD/ticker"), api("/live/crypto/ETH-USD/ticker"),
+    api("/live/macro/DFF"), api("/live/filings/0000320193"),
+  ]);
+  const [btc, eth, macro, filings] = results;
+  const quoteRow = (entry, symbol) => entry.status === "fulfilled"
+    ? [symbol, money.format(entry.value.price), entry.value.event_time, entry.value.stale ? "Stale" : "Current"]
+    : [symbol, "—", "—", entry.reason.message];
+  table("live-crypto", ["Instrument", "Last trade", "Event time", "Status"],
+    [quoteRow(btc, "BTC-USD"), quoteRow(eth, "ETH-USD")]);
+  if (macro.status === "fulfilled") {
+    table("live-macro", ["Observation date", "Rate"],
+      macro.value.observations.slice(-5).reverse().map((row) => [row.observation_date, row.value + "%"]));
+  } else {
+    byId("live-macro").replaceChildren(element("p", macro.reason.message));
+  }
+  if (filings.status === "fulfilled") {
+    table("live-filings", ["Form", "Filing date", "Accession"],
+      filings.value.filings.slice(0, 5).map((row) => [row.form, row.filing_date, row.accession]));
+  } else {
+    byId("live-filings").replaceChildren(element("p", filings.reason.message));
+  }
+}
+
 byId("auth").onsubmit = run(async () => {
   token = byId("token").value;
   try { await refresh(); } catch (error) { token = ""; throw error; }
@@ -164,6 +190,7 @@ for (const button of document.querySelectorAll("[data-tab]")) {
 }
 byId("advance").onclick = run(async () => { await api("/replay", {steps: 10}); await refresh(); });
 byId("symbol").onchange = run(refresh);
+byId("refresh-live").onclick = run(refresh);
 window.addEventListener("resize", chart);
 function researchInput() {
   const data = values(byId("research-form"));

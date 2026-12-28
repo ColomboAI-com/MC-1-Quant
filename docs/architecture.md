@@ -31,11 +31,12 @@ trust service. Quant's local receipt schema is distinct from AATS records.
 
 ## Preview gaps
 
-The HTTP replay feed ships with synthetic data. Public exchange, Parquet, FRED,
-EDGAR, and external broker-paper feeds remain unintegrated. CSV research is
-supported through the Python market module. Live execution, model inference,
-proprietary ColomboAI services, signing, multi-user identity federation,
-distributed deployment, and independent institutional qualification are pending.
+The HTTP replay feed ships with synthetic data. [Opt-in integrations](integrations.md)
+add Coinbase Exchange snapshots, FRED data, SEC EDGAR metadata, and adapters
+for Alpaca paper and selected ColomboAI services. CSV research is supported
+through the Python market module. Parquet, live execution, signing, federated
+identity, distributed deployment, and independent institutional qualification
+remain pending.
 The regime engine is a deterministic heuristic using realized volatility,
 trend and a cumulative deviation score. Its confidence score is uncalibrated.
 

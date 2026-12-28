@@ -14,6 +14,7 @@
   <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><strong>MC-1 Quant</strong><small>ColomboAI</small></div></div>
   <nav aria-label="Workspace">
     <button data-tab="overview" aria-current="page">Intelligence overview</button>
+    <button data-tab="live">Live data</button>
     <button data-tab="research">Strategy laboratory</button>
     <button data-tab="simulation">Simulation studio</button>
     <button data-tab="world">Financial world model</button>
@@ -45,6 +46,7 @@
   </article>
   <article class="panel"><h2>Market regimes</h2><div id="regime-table"></div></article>
 </section>
+<section id="live" hidden><div class="heading"><div><h1>Live data</h1><p>Provider snapshots for research.</p></div><button id="refresh-live" class="primary">Refresh snapshots</button></div><div class="panel"><h2>Coinbase Exchange</h2><div id="live-crypto"></div></div><div class="panel"><h2>FRED · Effective federal funds rate</h2><div id="live-macro"></div></div><div class="panel"><h2>SEC EDGAR · Apple filings</h2><div id="live-filings"></div></div></section>
 <section id="research" hidden><h1>Strategy laboratory</h1><div class="panel"><form id="research-form" class="actions"><label>Strategy <select name="strategy"><option>momentum</option><option>mean_reversion</option><option>volatility_target</option><option>regime_adaptive</option><option>cash</option></select></label><label>Lookback <input name="window" type="number" min="2" max="120" value="20" required></label><label>Cost, bps <input name="cost_bps" type="number" min="0" max="500" value="12" required></label><button class="primary">Run backtest</button><button type="button" id="hypothesis">Generate hypothesis</button></form><div id="research-result"></div></div></section>
 <section id="simulation" hidden><h1>Simulation studio</h1><div class="panel"><form id="simulation-form" class="actions"><label>Scenario <select name="scenario"><option>crash</option><option>volatility</option><option>bootstrap</option></select></label><label>Trials <input name="trials" type="number" value="500" min="20" max="5000" required></label><button class="primary">Run simulation</button></form><div id="simulation-result"></div></div></section>
 <section id="world" hidden><h1>Financial world model</h1><div class="panel"><form id="belief-form" class="actions"><label>Belief for selected instrument <input name="claim" maxlength="500" required></label><label>Confidence <input name="confidence" type="number" min="0" max="1" step="0.01" value="0.5" required></label><label>Revision of <select name="supersedes"><option value="">New belief</option></select></label><button class="primary">Record belief</button></form><div id="beliefs"></div></div></section>

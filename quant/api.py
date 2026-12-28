@@ -16,6 +16,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
+from .integration_api import install
 from .market import STRATEGIES, SYMBOLS, backtest, bar_records, regime, stress, synthetic, walk_forward
 from .risk import POLICY, check, decimal
 from .store import Store, digest, verify
@@ -66,7 +67,7 @@ class Belief(Request):
     supersedes: str | None = Field(default=None, max_length=80)
 
 
-def create_app(database=None, credentials=None):
+def create_app(database=None, credentials=None, *, feeds=None, broker=None, services=None):
     credentials = (
         credentials if credentials is not None else json.loads(os.getenv("MC1_QUANT_CREDENTIALS", "{}"))
     )
@@ -85,7 +86,7 @@ def create_app(database=None, credentials=None):
 
     app = FastAPI(
         title="ColomboAI MC-1 Quant",
-        version="0.1.0",
+        version="0.2.0",
         description="Synthetic market replay, reproducible research and local paper execution.",
     )
     store = Store(database or os.getenv("MC1_QUANT_DB", "mc1-quant.db"), synthetic())
@@ -393,7 +394,10 @@ def create_app(database=None, credentials=None):
                         store.put(db, tenant, "order", order["id"], order)
                         store.order_receipt(db, tenant, "kill_cancel", order, state)
                 store.receipt(db, tenant, "kill_switch", {"halted": True, "authorization": "operator"})
-            return {"halted": True}
+        broker = app.state.alpaca_paper
+        if broker and broker.tenant == tenant:
+            return {"halted": True, "broker_paper": broker.halt()}
+        return {"halted": True}
 
     @app.get("/v1/trust/receipts")
     def receipts(tenant: str = reader):
@@ -432,5 +436,6 @@ def create_app(database=None, credentials=None):
         except WebSocketDisconnect:
             return
 
+    install(app, store, reader, trader, operator, feeds=feeds, broker=broker, services=services)
     app.mount("/", StaticFiles(directory=Path(__file__).with_name("static"), html=True), name="dashboard")
     return app
