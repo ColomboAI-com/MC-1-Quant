@@ -101,7 +101,8 @@ class ColomboServices:
                 "source_reference": {"system": "mc1-quant", "receipt_id": receipt["id"]},
             },
         )
-        version = result["version"]
-        if not isinstance(version, int) or version < 1:
+        written = result["data"]
+        version = written["version"]
+        if type(version) is not int or version < 1:
             raise ProviderError()
-        return {"memory_id": str(UUID(result["memory_id"])), "version": version}
+        return {"memory_id": str(UUID(written["memory_id"])), "version": version}

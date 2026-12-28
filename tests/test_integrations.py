@@ -102,7 +102,7 @@ class FakeProviders:
             body = options["body"]
             return {**body, "decision": "allow" if self.allowed else "deny"}
         if path == "/v1/memory/write":
-            return {"memory_id": str(UUID(int=3)), "version": 1}
+            return {"data": {"memory_id": str(UUID(int=3)), "version": 1}, "request_id": str(UUID(int=4))}
         raise AssertionError((origin, path, method))
 
 
