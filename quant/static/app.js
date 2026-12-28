@@ -200,9 +200,10 @@ byId("halt").onclick = run(async () => {
   await refresh();
 });
 byId("export").onclick = run(async () => {
-  receipts = await api("/trust/receipts");
+  const response = await fetch("/v1/trust/receipts", {headers: {Authorization: "Bearer " + token}});
+  if (!response.ok) throw Error("Receipt export failed (HTTP " + response.status + ")");
   const link = element("a");
-  const url = URL.createObjectURL(new Blob([JSON.stringify(receipts, null, 2)], {type: "application/json"}));
+  const url = URL.createObjectURL(await response.blob());
   link.href = url; link.download = "mc1-quant-receipts.json"; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
